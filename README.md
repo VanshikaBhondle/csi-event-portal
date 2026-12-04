@@ -2,21 +2,35 @@
 
 A full-stack web portal where students register for college CSI chapter events, and admins (organizers) create events, manage registrations, mark attendance, export registrant lists and see an attendance dashboard.
 
-**Live demo:** Frontend `https://<your-app>.vercel.app` · API docs `https://<your-api>.onrender.com/docs`
+## 🔗 Live demo
+
+| | Link |
+|---|---|
+| **Web app** | **https://csi-event-portal.vercel.app** |
+| `| **API docs (Swagger)** | https://csi-event-portal-ab12.onrender.com/docs | |
+
+> The backend runs on Render's free plan, so the first request after a period of inactivity can take about 50 seconds while the server wakes up.
+
+**Hosting:** Vercel (React frontend) · Render (FastAPI backend) · TiDB Cloud (MySQL-compatible database)
 
 ---
 
 ## Screenshots
 
-> Add your screenshots to `docs/screenshots/` and update the paths below.
+**Login**
+![Login page](docs/screenshots/login.jpg)
 
-| Student: browse events | Student: my registrations |
-|---|---|
-| ![Events](docs/screenshots/events.png) | ![My registrations](docs/screenshots/my-registrations.png) |
+**Admin dashboard:** totals, plus registrations vs attendance per event (computed with SQL `GROUP BY`)
+![Admin dashboard](docs/screenshots/dashboard.jpg)
 
-| Admin: dashboard | Admin: registrants & attendance |
-|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Registrants](docs/screenshots/registrants.png) |
+**Dashboard chart and table:** hover a bar to see the attendance rate
+![Dashboard chart](docs/screenshots/dashboard-chart.jpg)
+
+**Manage events:** create, edit and delete events with seat limits
+![Manage events](docs/screenshots/manage-events.jpg)
+
+**Registrants:** mark attendance and export to CSV
+![Registrants](docs/screenshots/registrants.jpg)
 
 ---
 
