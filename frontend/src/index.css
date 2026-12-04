@@ -12,8 +12,9 @@
   @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium
     transition disabled:cursor-not-allowed disabled:opacity-60;
 }
+/* Fixed hex colours so the main button looks the same in light and dark mode. */
 @utility btn-primary {
-  @apply btn bg-indigo-600 text-white hover:bg-indigo-700;
+  @apply btn bg-[#4f46e5] text-[#ffffff] hover:bg-[#4338ca];
 }
 @utility btn-secondary {
   @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-100;
@@ -24,3 +25,53 @@
 @utility card {
   @apply rounded-xl border border-slate-200 bg-white shadow-sm;
 }
+
+/* Pop-up animation for the event details dialog. */
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+@utility animate-modal-in {
+  animation: modal-in 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-in { animation: none; }
+}
+
+/*
+ * Dark mode: Tailwind v4 colours are CSS variables, so re-mapping the palette here
+ * turns every page dark without adding dark: classes to each component.
+ * The <html> element gets the "dark" class from the toggle in Navbar.jsx.
+ */
+.dark {
+  color-scheme: dark;
+  --color-white: #151e2e;      /* cards, inputs */
+  --color-slate-50: #0b1120;   /* page background */
+  --color-slate-100: #1e293b;
+  --color-slate-200: #2a3649;  /* borders */
+  --color-slate-300: #3b4a61;
+  --color-slate-400: #64748b;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #b4c0d0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;  /* headings */
+  --color-indigo-50: #232a52;
+  --color-indigo-200: #3730a3;
+  --color-indigo-600: #818cf8; /* links */
+  --color-indigo-700: #a5b4fc;
+  --color-red-50: #3b1219;
+  --color-red-200: #7f1d1d;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-emerald-50: #062e24;
+  --color-emerald-200: #065f46;
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7;
+}
+
+/* Recharts draws its grid and axis text with fixed colours; CSS overrides follow the theme. */
+.recharts-cartesian-grid line { stroke: var(--color-slate-200); }
+.recharts-cartesian-axis-line { stroke: var(--color-slate-300); }
+.recharts-cartesian-axis-tick-value { fill: var(--color-slate-500); }
+.recharts-tooltip-cursor { fill: var(--color-slate-100); }
