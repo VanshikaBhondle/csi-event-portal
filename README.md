@@ -7,7 +7,7 @@ A full-stack web portal where students register for college CSI chapter events, 
 | | Link |
 |---|---|
 | **Web app** | **https://csi-event-portal.vercel.app** |
-| `| **API docs (Swagger)** | https://csi-event-portal-ab12.onrender.com/docs | |
+| **API docs (Swagger)** | https://csi-event-portal-ab12.onrender.com/docs |
 
 > The backend runs on Render's free plan, so the first request after a period of inactivity can take about 50 seconds while the server wakes up.
 
